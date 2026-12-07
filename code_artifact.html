@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌻 暑假最難忘的回憶 · 夏日冒險手札 2026</title>
+
+  <!-- 載入 Google Fonts：Zen Maru Gothic（圓潤繪本感）與 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================
+       1. 色票與繪本風字體設定
+       ========================================== */
+    :root {
+      --bg-cream: #FFFBF2;
+      --gold-light: #FFE8B6;
+      --gold-warm: #FFD194;
+      --sunny-orange: #FF8C42;
+      --coral-pink: #FF6B6B;
+      --ocean-teal: #2EC4B6;
+      --warm-brown: #2D241E;
+      --soft-brown: #6E5A4F;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--warm-brown);
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 210, 148, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 88% 45%, rgba(46, 196, 182, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 20% 78%, rgba(255, 107, 107, 0.1) 0%, transparent 45%);
+    }
+
+    h1, h2, h3, .font-story {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    }
+
+    /* ==========================================
+       2. 頂部閱讀進度條與毛玻璃導覽列
+       ========================================== */
+    .reading-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 209, 148, 0.35);
+      z-index: 60;
+    }
+
+    .reading-progress-bar {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FF8C42 0%, #FF6B6B 50%, #2EC4B6 100%);
+      border-radius: 0 999px 999px 0;
+      transition: width 0.12s ease-out;
+    }
+
+    .glass-nav {
+      background: rgba(255, 251, 242, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 140, 66, 0.18);
+      box-shadow: 0 6px 24px rgba(45, 36, 30, 0.05);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .nav-link.active {
+      background-color: #FF8C42;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 140, 66, 0.35);
+    }
+
+    /* ==========================================
+       3. 主視覺 Hero 漸層與漂浮動畫
+       ========================================== */
+    .hero-summer-bg {
+      background: linear-gradient(155deg, #FFF7E0 0%, #FFE8B6 48%, #FFD194 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(-6deg); }
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.8; }
+    }
+
+    .animate-float-1 {
+      animation: floatGentle 4.6s ease-in-out infinite;
+    }
+
+    .animate-float-2 {
+      animation: floatReverse 5.4s ease-in-out infinite;
+    }
+
+    .animate-orb {
+      animation: pulseOrb 7s ease-in-out infinite;
+    }
+
+    /* ==========================================
+       4. 繪本卡片、插畫框與捲動淡入動畫
+       ========================================== */
+    .story-card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 209, 148, 0.55);
+      box-shadow:
+        0 14px 36px rgba(139, 94, 60, 0.08),
+        0 2px 8px rgba(139, 94, 60, 0.04);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .figure-card {
+      background: #FFFDF8;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 209, 148, 0.65);
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(45, 36, 30, 0.06);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .figure-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(255, 140, 66, 0.16);
+    }
+
+    /* 捲動進場效果 */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       5. 拍立得收藏卡與慶祝紙花粒子動畫
+       ========================================== */
+    .polaroid-frame {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 16px 16px 26px 16px;
+      box-shadow:
+        0 18px 40px rgba(45, 36, 30, 0.14),
+        0 2px 6px rgba(45, 36, 30, 0.06);
+      border: 1px solid rgba(255, 209, 148, 0.6);
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) scale(1.01);
+    }
+
+    @keyframes stampPop {
+      0% { opacity: 0; transform: scale(2.2) rotate(-25deg); }
+      70% { opacity: 1; transform: scale(0.92) rotate(-10deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-12deg); }
+    }
+
+    .stamp-verified {
+      animation: stampPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(260px) rotate(540deg) scale(0.6);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      animation: confettiFall 1.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    /* 隱藏手機端導覽列水平捲軸外觀但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FFD194] selection:text-[#2D241E]">
+
+  <!-- 頂部 4px 漸層閱讀進度條 -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <span id="readingProgressBar" class="reading-progress-bar"></span>
+  </div>
+
+  <!-- 置頂毛玻璃章節導覽列 -->
+  <nav aria-label="故事章節導覽" class="glass-nav sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+      <!-- 左側品牌標題 -->
+      <a href="#top" class="inline-flex items-center gap-2 text-lg sm:text-xl font-black text-[#2D241E] hover:text-[#FF8C42] transition self-start sm:self-auto">
+        <span aria-hidden="true" class="text-2xl">🌻</span>
+        <span>暑假最難忘的回憶</span>
+      </a>
+
+      <!-- 右側水平章節錨點 -->
+      <div id="chapterNavLinks" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0 text-xs sm:text-sm font-bold">
+        <a href="#ch1" data-target="ch1" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-[#6E5A4F] hover:bg-[#FFE8B6]/70 hover:text-[#2D241E]">出發</a>
+        <a href="#ch2" data-target="ch2" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-[#6E5A4F] hover:bg-[#FFE8B6]/70 hover:text-[#2D241E]">海邊逐浪</a>
+        <a href="#ch3" data-target="ch3" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-[#6E5A4F] hover:bg-[#FFE8B6]/70 hover:text-[#2D241E]">山林秘境</a>
+        <a href="#ch4" data-target="ch4" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-[#6E5A4F] hover:bg-[#FFE8B6]/70 hover:text-[#2D241E]">夜市大作戰</a>
+        <a href="#ch5" data-target="ch5" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-[#6E5A4F] hover:bg-[#FFE8B6]/70 hover:text-[#2D241E]">營火與星空</a>
+        <a href="#ch6" data-target="ch6" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-[#6E5A4F] hover:bg-[#FFE8B6]/70 hover:text-[#2D241E]">爆笑NG照</a>
+        <a href="#ch7" data-target="ch7" class="nav-link whitespace-nowrap px-3 py-1.5 rounded-full text-[#6E5A4F] hover:bg-[#FFE8B6]/70 hover:text-[#2D241E]">永恆珍藏</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       全螢幕夏日主視覺 Hero Section
+       ========================================== -->
+  <header id="top" class="hero-summer-bg min-h-[92vh] flex flex-col items-center justify-center px-4 py-16 text-center">
+    <!-- 背景柔和光暈球 -->
+    <div aria-hidden="true" class="animate-orb absolute -top-16 -left-16 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#FF8C42]/20 blur-3xl pointer-events-none"></div>
+    <div aria-hidden="true" class="animate-orb absolute bottom-8 -right-12 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-[#2EC4B6]/20 blur-3xl pointer-events-none" style="animation-delay: 2s;"></div>
+
+    <!-- 漂浮夏日小圖示 -->
+    <span aria-hidden="true" class="animate-float-1 absolute top-14 left-[10%] sm:left-[16%] text-3xl sm:text-5xl select-none opacity-90">☀️</span>
+    <span aria-hidden="true" class="animate-float-2 absolute top-24 right-[10%] sm:right-[18%] text-3xl sm:text-5xl select-none opacity-85">🌊</span>
+    <span aria-hidden="true" class="animate-float-2 absolute bottom-28 left-[12%] sm:left-[18%] text-3xl sm:text-4xl select-none opacity-85">🍉</span>
+    <span aria-hidden="true" class="animate-float-1 absolute bottom-32 right-[12%] sm:right-[16%] text-3xl sm:text-4xl select-none opacity-90">📷</span>
+    <span aria-hidden="true" class="animate-float-1 absolute top-1/2 left-[6%] hidden md:inline text-2xl select-none opacity-75">✨</span>
+    <span aria-hidden="true" class="animate-float-2 absolute top-1/3 right-[7%] hidden md:inline text-2xl select-none opacity-75">✨</span>
+
+    <!-- 主視覺文字內容 -->
+    <div class="relative z-10 max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-[#FF8C42]/30 text-[#FF8C42] text-xs sm:text-sm font-black tracking-widest shadow-sm mb-6">
+        <span>SUMMER MEMORY JOURNAL · 2026</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-black tracking-tight text-[#2D241E] leading-tight drop-shadow-sm">
+        🌻 暑假最難忘的回憶
+      </h1>
+
+      <h2 class="mt-4 text-xl sm:text-3xl font-bold text-[#B8541A] leading-snug">
+        把那年夏天的陽光、海風與笑聲，永遠鎖進記憶裡
+      </h2>
+
+      <p class="mt-6 text-base sm:text-lg text-[#5A473C] leading-relaxed max-w-2xl mx-auto font-medium">
+        這個暑假，我們帶回家的不只是相機裡的幾百張照片，而是一整袋停不下來的笑聲，和一段閃閃發亮的幸福時光。
+      </p>
+
+      <div class="mt-9">
+        <a
+          href="#ch1"
+          class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-[#FF8C42] to-[#FF6B6B] text-white font-black text-base sm:text-lg shadow-lg shadow-[#FF8C42]/35 hover:scale-105 hover:shadow-xl transition duration-300"
+        >
+          <span>翻開夏日回憶錄</span>
+          <span aria-hidden="true" class="text-xl">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 底部跳動提示 -->
+    <div aria-hidden="true" class="absolute bottom-6 inset-x-0 flex flex-col items-center text-xs sm:text-sm font-bold text-[#8A6D5B] animate-bounce">
+      <span>往下翻開故事 ⌄</span>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       主故事內容區：7 個編號章節
+       ========================================== -->
+  <main class="max-w-4xl mx-auto px-4 py-14 sm:py-20 space-y-16 sm:space-y-24">
+
+    <!-- ==========================================
+         Chapter 01：暑假出發
+         ========================================== -->
+    <section id="ch1" class="story-card reveal-section p-6 sm:p-10 scroll-mt-24">
+      <div class="flex items-start sm:items-center gap-4 mb-7">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#FF8C42] to-[#FFB347] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shrink-0 shadow-md">
+          01
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-black tracking-wider text-[#FF8C42] uppercase">
+            關掉鬧鐘，快樂上線
+          </p>
+          <h2 class="text-xl sm:text-3xl font-black text-[#2D241E] mt-1 leading-snug">
+            暑假出發——背起行囊，向陽光出發
+          </h2>
+        </div>
+      </div>
+
+      <!-- 雙插畫卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+        <!-- SVG 1：藍天白雲與沿海公路旅行車 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="藍天白雲下開往海岸的黃色旅行車插畫">
+            <defs>
+              <linearGradient id="sky01" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6EC6FF" />
+                <stop offset="65%" stop-color="#BAE6FD" />
+                <stop offset="100%" stop-color="#FFF3D1" />
+              </linearGradient>
+              <linearGradient id="sea01" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#2EC4B6" />
+                <stop offset="100%" stop-color="#48CAE4" />
+              </linearGradient>
+            </defs>
+            <!-- 天空與太陽 -->
+            <rect width="480" height="300" fill="url(#sky01)" />
+            <circle cx="84" cy="64" r="32" fill="#FFD166" />
+            <circle cx="84" cy="64" r="44" fill="#FFD166" opacity="0.28" />
+            <!-- 白雲 -->
+            <g fill="#FFFFFF" opacity="0.92">
+              <circle cx="210" cy="66" r="20" /><circle cx="232" cy="60" r="25" /><circle cx="256" cy="68" r="18" />
+              <circle cx="365" cy="52" r="16" /><circle cx="384" cy="48" r="21" /><circle cx="404" cy="54" r="15" />
+            </g>
+            <!-- 遠方青翠山丘與大海 -->
+            <path d="M0 185 Q90 125 195 185 Z" fill="#70C1B3" />
+            <path d="M125 185 Q240 110 365 185 Z" fill="#52B788" />
+            <rect x="0" y="182" width="480" height="36" fill="url(#sea01)" />
+            <path d="M25 195 Q65 190 105 195 M290 202 Q340 197 390 202" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.7" />
+            <!-- 海濱公路 -->
+            <rect x="0" y="216" width="480" height="84" fill="#6D6875" />
+            <rect x="0" y="212" width="480" height="7" fill="#F4A261" />
+            <line x1="20" y1="258" x2="85" y2="258" stroke="#FFE8B6" stroke-width="5" stroke-linecap="round" />
+            <line x1="140" y1="258" x2="205" y2="258" stroke="#FFE8B6" stroke-width="5" stroke-linecap="round" />
+            <line x1="260" y1="258" x2="325" y2="258" stroke="#FFE8B6" stroke-width="5" stroke-linecap="round" />
+            <line x1="380" y1="258" x2="445" y2="258" stroke="#FFE8B6" stroke-width="5" stroke-linecap="round" />
+            <!-- 可愛休旅車 -->
+            <g transform="translate(155, 152)">
+              <!-- 車頂行李架與衝浪板 -->
+              <rect x="28" y="4" width="108" height="7" rx="3.5" fill="#FF6B6B" />
+              <line x1="48" y1="11" x2="48" y2="18" stroke="#2D241E" stroke-width="3" />
+              <line x1="114" y1="11" x2="114" y2="18" stroke="#2D241E" stroke-width="3" />
+              <!-- 車身 -->
+              <rect x="14" y="18" width="142" height="58" rx="22" fill="#FFD166" stroke="#2D241E" stroke-width="3" />
+              <path d="M14 48 H156 V62 Q156 76 136 76 H34 Q14 76 14 62 Z" fill="#FF8C42" />
+              <!-- 車窗 -->
+              <rect x="28" y="26" width="34" height="22" rx="6" fill="#E0F7FA" stroke="#2D241E" stroke-width="2.5" />
+              <rect x="70" y="26" width="34" height="22" rx="6" fill="#E0F7FA" stroke="#2D241E" stroke-width="2.5" />
+              <rect x="112" y="26" width="30" height="22" rx="6" fill="#E0F7FA" stroke="#2D241E" stroke-width="2.5" />
+              <!-- 車輪 -->
+              <circle cx="46" cy="78" r="15" fill="#2D241E" />
+              <circle cx="46" cy="78" r="7" fill="#FFFBF2" />
+              <circle cx="124" cy="78" r="15" fill="#2D241E" />
+              <circle cx="124" cy="78" r="7" fill="#FFFBF2" />
+            </g>
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            ☀️ 蔚藍晴空與海濱公路，替夏日冒險按下開始鍵
+          </figcaption>
+        </figure>
+
+        <!-- SVG 2：冒險背包、草帽、相機與冰涼西瓜 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="夏日出遊裝備：背包、草帽、相機與西瓜片插畫">
+            <rect width="480" height="300" fill="#FFF3D6" />
+            <circle cx="240" cy="155" r="118" fill="#FFE4A3" opacity="0.65" />
+            <!-- 地面陰影 -->
+            <ellipse cx="240" cy="252" rx="175" ry="16" fill="#E8C78E" opacity="0.6" />
+            <!-- 帆布冒險背包 -->
+            <g transform="translate(115, 76)">
+              <path d="M35 24 Q65 0 95 24" stroke="#B8541A" stroke-width="7" fill="none" stroke-linecap="round" />
+              <rect x="14" y="24" width="102" height="136" rx="28" fill="#2EC4B6" stroke="#2D241E" stroke-width="3.5" />
+              <path d="M14 58 Q65 78 116 58" fill="#20A498" stroke="#2D241E" stroke-width="3" />
+              <rect x="30" y="92" width="70" height="50" rx="14" fill="#CBF3F0" stroke="#2D241E" stroke-width="3" />
+              <!-- 扣環 -->
+              <rect x="42" y="52" width="12" height="22" rx="4" fill="#FFD166" stroke="#2D241E" stroke-width="2.5" />
+              <rect x="76" y="52" width="12" height="22" rx="4" fill="#FFD166" stroke="#2D241E" stroke-width="2.5" />
+            </g>
+            <!-- 編織草帽 -->
+            <g transform="translate(232, 62) rotate(8)">
+              <ellipse cx="75" cy="64" rx="74" ry="20" fill="#F4D35E" stroke="#2D241E" stroke-width="3" />
+              <path d="M32 62 C32 24, 118 24, 118 62 Z" fill="#F9E28B" stroke="#2D241E" stroke-width="3" />
+              <path d="M33 50 Q75 58 117 50" stroke="#FF6B6B" stroke-width="8" fill="none" />
+            </g>
+            <!-- 復古底片相機 -->
+            <g transform="translate(245, 152)">
+              <rect x="0" y="14" width="84" height="56" rx="12" fill="#FFFBF2" stroke="#2D241E" stroke-width="3" />
+              <rect x="0" y="28" width="84" height="24" fill="#FF8C42" />
+              <rect x="12" y="6" width="20" height="8" rx="3" fill="#2D241E" />
+              <circle cx="44" cy="42" r="18" fill="#2D241E" />
+              <circle cx="44" cy="42" r="11" fill="#48CAE4" />
+              <circle cx="40" cy="38" r="3.5" fill="#FFFFFF" />
+            </g>
+            <!-- 多汁大西瓜片 -->
+            <g transform="translate(322, 184) rotate(-14)">
+              <path d="M0 0 A54 54 0 0 0 108 0 Z" fill="#2B9348" stroke="#2D241E" stroke-width="3" />
+              <path d="M8 0 A46 46 0 0 0 100 0 Z" fill="#FFFBF2" />
+              <path d="M13 0 A41 41 0 0 0 95 0 Z" fill="#FF5964" />
+              <circle cx="38" cy="14" r="2.5" fill="#2D241E" />
+              <circle cx="54" cy="22" r="2.5" fill="#2D241E" />
+              <circle cx="70" cy="14" r="2.5" fill="#2D241E" />
+            </g>
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            🍉 塞滿零食、相機與期待的背包，快樂正式啟程！
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 敘事文字 -->
+      <div class="space-y-4 text-base sm:text-lg text-[#3D312A] leading-relaxed">
+        <p>
+          當最後一堂課的下課鐘聲響起，暑假的大門正式敞開！我們把厚重的課本與習作整齊收進書櫃深處，關掉每天早上催促起床的鬧鐘，背上塞滿防曬乳、太陽眼鏡與零食的大背包，踏上期待已久的夏日旅行。
+        </p>
+        <p>
+          車窗外的風景從高樓大廈慢慢變成金黃稻田與蔚藍海岸線，車內播放著大家一起大合唱的輕快歌曲。那一刻，沒有人低頭滑手機，每個人眼裡都閃爍著對未知旅程的興奮光芒。
+        </p>
+      </div>
+
+      <!-- 重點金句框 -->
+      <div class="mt-6 rounded-2xl bg-[#FFF6E5] border-l-4 border-[#FF8C42] p-4 sm:p-5 text-sm sm:text-base font-bold text-[#7C431D]">
+        ✨ 夏日小語：「出發的路上最迷人的，不是目的地有多遠，而是身邊坐著最想一起笑的人。」
+      </div>
+    </section>
+
+    <!-- ==========================================
+         Chapter 02：金色沙灘
+         ========================================== -->
+    <section id="ch2" class="story-card reveal-section p-6 sm:p-10 scroll-mt-24">
+      <div class="flex items-start sm:items-center gap-4 mb-7">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#2EC4B6] to-[#48CAE4] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shrink-0 shadow-md">
+          02
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-black tracking-wider text-[#2EC4B6] uppercase">
+            浪花追著腳丫跑
+          </p>
+          <h2 class="text-xl sm:text-3xl font-black text-[#2D241E] mt-1 leading-snug">
+            金色沙灘——與大海的第一場擁抱
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+        <!-- SVG 1：碧藍浪花、小螃蟹與貝殼 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="金色沙灘上湧起碧藍浪花與可愛小螃蟹插畫">
+            <rect width="480" height="300" fill="#FFE4A3" />
+            <!-- 海洋與白色浪花 -->
+            <path d="M0 0 H480 V145 Q390 178 300 148 Q210 120 120 155 Q55 178 0 152 Z" fill="#2EC4B6" />
+            <path d="M0 152 Q55 178 120 155 Q210 120 300 148 Q390 178 480 145" stroke="#FFFFFF" stroke-width="8" fill="none" stroke-linecap="round" />
+            <path d="M30 112 Q110 96 190 114 M260 104 Q350 88 440 108" stroke="#CBF3F0" stroke-width="3.5" fill="none" stroke-linecap="round" />
+            <!-- 可愛橘紅小螃蟹 -->
+            <g transform="translate(150, 188)">
+              <!-- 螃蟹腳 -->
+              <path d="M18 32 L4 44 M20 40 L6 52 M72 32 L86 44 M70 40 L84 52" stroke="#FF6B6B" stroke-width="4" stroke-linecap="round" />
+              <!-- 兩隻大螯 -->
+              <circle cx="14" cy="14" r="11" fill="#FF6B6B" stroke="#2D241E" stroke-width="2.5" />
+              <path d="M14 3 L14 14 L23 9" fill="#FFE4A3" />
+              <circle cx="76" cy="14" r="11" fill="#FF6B6B" stroke="#2D241E" stroke-width="2.5" />
+              <path d="M76 3 L76 14 L67 9" fill="#FFE4A3" />
+              <!-- 身體與眼睛 -->
+              <ellipse cx="45" cy="34" rx="28" ry="19" fill="#FF6B6B" stroke="#2D241E" stroke-width="2.8" />
+              <line x1="36" y1="16" x2="34" y2="6" stroke="#2D241E" stroke-width="3" />
+              <line x1="54" y1="16" x2="56" y2="6" stroke="#2D241E" stroke-width="3" />
+              <circle cx="34" cy="6" r="5" fill="#FFFFFF" stroke="#2D241E" stroke-width="2" />
+              <circle cx="56" cy="6" r="5" fill="#FFFFFF" stroke="#2D241E" stroke-width="2" />
+              <circle cx="34" cy="6" r="2" fill="#2D241E" />
+              <circle cx="56" cy="6" r="2" fill="#2D241E" />
+              <path d="M38 38 Q45 44 52 38" stroke="#2D241E" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            </g>
+            <!-- 海星與貝殼 -->
+            <polygon points="340,205 347,222 365,222 351,233 356,250 340,240 324,250 329,233 315,222 333,222" fill="#FF8C42" stroke="#2D241E" stroke-width="2.2" />
+            <path d="M72 238 C72 218, 104 218, 104 238 Z" fill="#FFB5A7" stroke="#2D241E" stroke-width="2.2" />
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            🌊 冰涼浪花一波波湧上來，連小螃蟹也跑來湊熱鬧
+          </figcaption>
+        </figure>
+
+        <!-- SVG 2：插著小紅旗的夢幻沙堡 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="插著小旗子與貝殼裝飾的金色沙堡插畫">
+            <rect width="480" height="300" fill="#BCECE0" />
+            <rect x="0" y="195" width="480" height="105" fill="#F6D58E" />
+            <!-- 沙堡主體 -->
+            <g transform="translate(130, 62)">
+              <!-- 旗幟 -->
+              <line x1="110" y1="0" x2="110" y2="34" stroke="#2D241E" stroke-width="3" />
+              <polygon points="110,2 146,12 110,22" fill="#FF6B6B" stroke="#2D241E" stroke-width="2" />
+              <!-- 中央高塔 -->
+              <rect x="78" y="34" width="64" height="118" rx="6" fill="#E9B44C" stroke="#2D241E" stroke-width="3" />
+              <rect x="74" y="26" width="16" height="14" fill="#E9B44C" stroke="#2D241E" stroke-width="2.5" />
+              <rect x="102" y="26" width="16" height="14" fill="#E9B44C" stroke="#2D241E" stroke-width="2.5" />
+              <rect x="130" y="26" width="16" height="14" fill="#E9B44C" stroke="#2D241E" stroke-width="2.5" />
+              <!-- 左右側塔 -->
+              <rect x="26" y="74" width="52" height="78" rx="6" fill="#F4C95D" stroke="#2D241E" stroke-width="3" />
+              <rect x="142" y="74" width="52" height="78" rx="6" fill="#F4C95D" stroke="#2D241E" stroke-width="3" />
+              <!-- 拱門與窗戶 -->
+              <path d="M94 152 V118 A16 16 0 0 1 126 118 V152 Z" fill="#6E5A4F" stroke="#2D241E" stroke-width="2.5" />
+              <rect x="103" y="54" width="14" height="22" rx="7" fill="#6E5A4F" />
+              <circle cx="52" cy="104" r="9" fill="#FF8C42" stroke="#2D241E" stroke-width="2" />
+              <circle cx="168" cy="104" r="9" fill="#2EC4B6" stroke="#2D241E" stroke-width="2" />
+            </g>
+            <!-- 旁邊的小水桶與鏟子 -->
+            <g transform="translate(358, 185)">
+              <polygon points="8,14 44,14 38,52 14,52" fill="#FF6B6B" stroke="#2D241E" stroke-width="2.5" />
+              <path d="M8 14 Q26 -4 44 14" stroke="#2D241E" stroke-width="2.5" fill="none" />
+            </g>
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            🏰 花了一整個下午蓋好的夢幻沙堡，最後被漲潮溫柔收走
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="space-y-4 text-base sm:text-lg text-[#3D312A] leading-relaxed">
+        <p>
+          脫掉涼鞋、赤腳踩上被太陽曬得暖呼呼的細沙，我們像脫韁的小馬一樣朝著大海衝過去！每當白色浪花打在腳踝上，冰冰涼涼的海水總讓人忍不住大喊一聲：「好冰、好爽快！」
+        </p>
+        <p>
+          接著我們展開了「世紀沙堡建築工程」，有人負責提水桶、有人負責挖護城河，還撿了漂亮的貝殼當作城堡大門。雖然傍晚漲潮時，海浪把城堡夷為平地，但大家看著彼此滿臉沙子的模樣，笑得比任何時候都還要開心。
+        </p>
+      </div>
+
+      <div class="mt-6 rounded-2xl bg-[#E8FAF8] border-l-4 border-[#2EC4B6] p-4 sm:p-5 text-sm sm:text-base font-bold text-[#1B6B63]">
+        🌊 夏日小語：「沙堡會被海浪帶走，但一起蹲在沙灘上堆砌夢想的午後，永遠不會消失。」
+      </div>
+    </section>
+
+    <!-- ==========================================
+         Chapter 03：山林秘境
+         ========================================== -->
+    <section id="ch3" class="story-card reveal-section p-6 sm:p-10 scroll-mt-24">
+      <div class="flex items-start sm:items-center gap-4 mb-7">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#52B788] to-[#2D6A4F] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shrink-0 shadow-md">
+          03
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-black tracking-wider text-[#40916C] uppercase">
+            大自然的冷氣房
+          </p>
+          <h2 class="text-xl sm:text-3xl font-black text-[#2D241E] mt-1 leading-snug">
+            山林秘境——冰涼溪水與樹蔭下的探險
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+        <!-- SVG 1：陽光穿透樹葉的綠意森林步道 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="陽光從樹梢灑落的翠綠森林步道插畫">
+            <rect width="480" height="300" fill="#D8F3DC" />
+            <!-- 陽光斜射光束 -->
+            <polygon points="360,0 440,0 240,300 130,300" fill="#FFF3B0" opacity="0.55" />
+            <polygon points="270,0 325,0 110,300 40,300" fill="#FFF3B0" opacity="0.4" />
+            <!-- 森林樹幹與樹冠 -->
+            <rect x="52" y="90" width="22" height="170" fill="#8D6E63" />
+            <circle cx="63" cy="84" r="56" fill="#40916C" />
+            <circle cx="105" cy="96" r="44" fill="#52B788" />
+
+            <rect x="382" y="75" width="26" height="185" fill="#795548" />
+            <circle cx="395" cy="72" r="64" fill="#2D6A4F" />
+            <circle cx="344" cy="92" r="46" fill="#52B788" />
+            <!-- 森林小徑 -->
+            <path d="M180 300 Q215 220 265 180 L300 180 Q275 230 295 300 Z" fill="#E6CCB2" />
+            <!-- 可愛木頭路標 -->
+            <g transform="translate(120, 178)">
+              <rect x="18" y="0" width="8" height="72" fill="#6F4E37" />
+              <polygon points="0,10 52,10 62,22 52,34 0,34" fill="#FFD166" stroke="#2D241E" stroke-width="2.2" />
+              <text x="10" y="26" font-size="12" font-weight="bold" fill="#2D241E">秘境溪谷</text>
+            </g>
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            🌿 走進綠意盎然的森林步道，陽光從樹葉縫隙灑下金粉
+          </figcaption>
+        </figure>
+
+        <!-- SVG 2：清澈山澗溪流與小魚 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="清澈見底的山澗溪流、鵝卵石與小魚插畫">
+            <rect width="480" height="300" fill="#B7E4C7" />
+            <!-- 彎曲清澈溪水 -->
+            <path d="M80 0 C140 90, 40 190, 110 300 H390 C320 190, 420 90, 360 0 Z" fill="#48CAE4" />
+            <path d="M135 0 C180 95, 95 190, 160 300 H335 C270 190, 355 95, 310 0 Z" fill="#90E0EF" />
+            <!-- 溪邊鵝卵石 -->
+            <ellipse cx="95" cy="115" rx="32" ry="20" fill="#ADB5BD" stroke="#2D241E" stroke-width="2.5" />
+            <ellipse cx="378" cy="182" rx="38" ry="22" fill="#CED4DA" stroke="#2D241E" stroke-width="2.5" />
+            <ellipse cx="342" cy="204" rx="22" ry="14" fill="#ADB5BD" stroke="#2D241E" stroke-width="2" />
+            <!-- 水中悠游小魚 -->
+            <g transform="translate(195, 128)">
+              <ellipse cx="22" cy="12" rx="18" ry="10" fill="#FF8C42" stroke="#2D241E" stroke-width="2" />
+              <polygon points="38,12 50,4 50,20" fill="#FF8C42" stroke="#2D241E" stroke-width="2" />
+              <circle cx="13" cy="10" r="2.2" fill="#2D241E" />
+            </g>
+            <g transform="translate(245, 198) scale(-1, 1)">
+              <ellipse cx="20" cy="10" rx="15" ry="8" fill="#FFD166" stroke="#2D241E" stroke-width="2" />
+              <polygon points="33,10 44,3 44,17" fill="#FFD166" stroke="#2D241E" stroke-width="2" />
+              <circle cx="12" cy="8" r="2" fill="#2D241E" />
+            </g>
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            💧 把雙腳泡進沁涼溪水裡，暑氣一秒全消！
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="space-y-4 text-base sm:text-lg text-[#3D312A] leading-relaxed">
+        <p>
+          避開正午最炙熱的太陽，我們鑽進了海拔更高的山林秘境。高聳的樹冠把陽光篩成一片片閃爍的光斑，耳邊傳來蟬鳴與潺潺水聲，溫度瞬間下降了五度，就像走進大自然專屬的天然冷氣房。
+        </p>
+        <p>
+          我們坐在大石頭上，把雙腳浸入清澈見底的冰涼山泉裡，一群透明的小溪魚好奇地游過來輕啄腳趾，癢得大家咯咯笑不停，連準備好的冰鎮西瓜都泡在溪水裡一起消暑！
+        </p>
+      </div>
+
+      <div class="mt-6 rounded-2xl bg-[#EDF8F1] border-l-4 border-[#52B788] p-4 sm:p-5 text-sm sm:text-base font-bold text-[#2D6A4F]">
+        🌿 夏日小語：「山風吹過樹梢的沙沙聲，是夏天寫給我們最溫柔的搖籃曲。」
+      </div>
+    </section>
+
+    <!-- ==========================================
+         Chapter 04：夜市大作戰
+         ========================================== -->
+    <section id="ch4" class="story-card reveal-section p-6 sm:p-10 scroll-mt-24">
+      <div class="flex items-start sm:items-center gap-4 mb-7">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#FF6B6B] to-[#FF8C42] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shrink-0 shadow-md">
+          04
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-black tracking-wider text-[#FF6B6B] uppercase">
+            熱量先放一邊
+          </p>
+          <h2 class="text-xl sm:text-3xl font-black text-[#2D241E] mt-1 leading-snug">
+            夜市大作戰——從街頭吃到街尾的幸福
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+        <!-- SVG 1：燈火通明的夏夜夜市紅燈籠 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="掛滿暖紅燈籠與熱鬧攤位的台灣夏夜夜市插畫">
+            <rect width="480" height="300" fill="#231942" />
+            <!-- 星星 -->
+            <circle cx="70" cy="40" r="2.5" fill="#FFD166" />
+            <circle cx="240" cy="28" r="3" fill="#FFD166" />
+            <circle cx="415" cy="44" r="2.5" fill="#FFD166" />
+            <!-- 燈籠掛繩 -->
+            <path d="M0 45 Q240 105 480 45" stroke="#FFD166" stroke-width="3" fill="none" />
+            <!-- 暖紅燈籠 -->
+            <g transform="translate(65, 58)">
+              <ellipse cx="26" cy="34" rx="24" ry="30" fill="#FF595E" stroke="#FFD166" stroke-width="2.5" />
+              <rect x="16" y="1" width="20" height="7" rx="2" fill="#FFD166" />
+              <rect x="16" y="61" width="20" height="7" rx="2" fill="#FFD166" />
+            </g>
+            <g transform="translate(214, 74)">
+              <ellipse cx="26" cy="34" rx="24" ry="30" fill="#FF8C42" stroke="#FFD166" stroke-width="2.5" />
+              <rect x="16" y="1" width="20" height="7" rx="2" fill="#FFD166" />
+              <rect x="16" y="61" width="20" height="7" rx="2" fill="#FFD166" />
+            </g>
+            <g transform="translate(365, 58)">
+              <ellipse cx="26" cy="34" rx="24" ry="30" fill="#FF595E" stroke="#FFD166" stroke-width="2.5" />
+              <rect x="16" y="1" width="20" height="7" rx="2" fill="#FFD166" />
+              <rect x="16" y="61" width="20" height="7" rx="2" fill="#FFD166" />
+            </g>
+            <!-- 夜市攤位遮雨棚 -->
+            <rect x="44" y="175" width="392" height="125" rx="14" fill="#FFF3D6" />
+            <path d="M36 175 H444 L428 205 H52 Z" fill="#FF6B6B" />
+            <rect x="130" y="218" width="220" height="36" rx="10" fill="#FFD166" stroke="#2D241E" stroke-width="2.5" />
+            <text x="162" y="242" font-size="18" font-weight="900" fill="#2D241E">★ 夏夜美食一條街 ★</text>
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            🏮 燈籠亮起的夏夜街頭，空氣裡全是香氣與吆喝聲
+          </figcaption>
+        </figure>
+
+        <!-- SVG 2：芒果冰、珍珠奶茶與烤肉串 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="夏日夜市美食：大碗芒果雪花冰、珍珠奶茶與烤肉串插畫">
+            <rect width="480" height="300" fill="#FFF0DB" />
+            <!-- 大碗芒果冰 -->
+            <g transform="translate(65, 95)">
+              <!-- 刨冰山與芒果塊 -->
+              <path d="M22 92 Q85 10 148 92 Z" fill="#FFFDF8" stroke="#2D241E" stroke-width="2.5" />
+              <rect x="48" y="48" width="24" height="20" rx="5" fill="#FFB703" stroke="#2D241E" stroke-width="2" />
+              <rect x="78" y="40" width="26" height="22" rx="5" fill="#FB8500" stroke="#2D241E" stroke-width="2" />
+              <rect x="64" y="66" width="26" height="20" rx="5" fill="#FFD166" stroke="#2D241E" stroke-width="2" />
+              <circle cx="86" cy="24" r="12" fill="#FF8C42" stroke="#2D241E" stroke-width="2" />
+              <!-- 冰碗 -->
+              <path d="M12 92 H158 L138 142 H32 Z" fill="#2EC4B6" stroke="#2D241E" stroke-width="3" />
+            </g>
+            <!-- 珍珠奶茶 -->
+            <g transform="translate(262, 72)">
+              <line x1="56" y1="0" x2="46" y2="42" stroke="#FF6B6B" stroke-width="9" stroke-linecap="round" />
+              <polygon points="16,42 76,42 68,158 24,158" fill="#E6B88A" stroke="#2D241E" stroke-width="3" />
+              <rect x="12" y="36" width="68" height="10" rx="5" fill="#FFFBF2" stroke="#2D241E" stroke-width="2.5" />
+              <!-- 黑糖珍珠 -->
+              <circle cx="34" cy="144" r="6" fill="#2D241E" />
+              <circle cx="48" cy="146" r="6" fill="#2D241E" />
+              <circle cx="60" cy="142" r="6" fill="#2D241E" />
+              <circle cx="40" cy="132" r="6" fill="#2D241E" />
+              <circle cx="55" cy="131" r="6" fill="#2D241E" />
+            </g>
+            <!-- 美味烤肉串 -->
+            <g transform="translate(366, 92) rotate(14)">
+              <line x1="24" y1="0" x2="24" y2="155" stroke="#B8541A" stroke-width="5" stroke-linecap="round" />
+              <rect x="6" y="22" width="36" height="24" rx="8" fill="#D97736" stroke="#2D241E" stroke-width="2.5" />
+              <rect x="8" y="54" width="32" height="22" rx="7" fill="#52B788" stroke="#2D241E" stroke-width="2.5" />
+              <rect x="6" y="84" width="36" height="24" rx="8" fill="#D97736" stroke="#2D241E" stroke-width="2.5" />
+            </g>
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            🍧 芒果冰、珍珠奶茶與烤肉串，每一口都是夏天的味道
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="space-y-4 text-base sm:text-lg text-[#3D312A] leading-relaxed">
+        <p>
+          太陽下山後，真正的重頭戲才正要開始！我們衝進燈火通明的夜市，左手拿著剛烤好的香噴噴肉串，右手捧著比臉還大的金黃芒果雪花冰，大家你一口、我一口，吃到嘴巴都沾滿了煉乳與芒果醬。
+        </p>
+        <p>
+          吃飽喝足後，我們還挑戰了夜市套圈圈，雖然花了一整桶竹圈都差一點點套中最大隻的玩偶，但老闆看我們笑得太開心，特別送了每人一支造型棉花糖，甜滋滋的滋味讓人至今難忘！
+        </p>
+      </div>
+
+      <div class="mt-6 rounded-2xl bg-[#FFF0EE] border-l-4 border-[#FF6B6B] p-4 sm:p-5 text-sm sm:text-base font-bold text-[#9E2A2B]">
+        🍧 夏日小語：「在夏天的夜市裡，沒有『減肥』這兩個字，只有『再來一碗芒果冰』！」
+      </div>
+    </section>
+
+    <!-- ==========================================
+         Chapter 05：夏夜營火
+         ========================================== -->
+    <section id="ch5" class="story-card reveal-section p-6 sm:p-10 scroll-mt-24">
+      <div class="flex items-start sm:items-center gap-4 mb-7">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#5E60CE] to-[#3A0CA3] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shrink-0 shadow-md">
+          05
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-black tracking-wider text-[#5E60CE] uppercase">
+            抬頭就是銀河
+          </p>
+          <h2 class="text-xl sm:text-3xl font-black text-[#2D241E] mt-1 leading-snug">
+            夏夜營火——數著流星說心事
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+        <!-- SVG 1：深藍夜空下的溫暖營火 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="深藍暮色中跳躍的溫暖營火與原木插畫">
+            <rect width="480" height="300" fill="#1D1E42" />
+            <ellipse cx="240" cy="248" rx="185" ry="26" fill="#2B2D5E" />
+            <!-- 營火暖光光暈 -->
+            <circle cx="240" cy="175" r="95" fill="#FF8C42" opacity="0.22" />
+            <circle cx="240" cy="182" r="62" fill="#FFD166" opacity="0.28" />
+            <!-- 交叉原木 -->
+            <rect x="172" y="218" width="136" height="18" rx="8" transform="rotate(14 240 227)" fill="#8D5B4C" stroke="#2D241E" stroke-width="2.5" />
+            <rect x="172" y="218" width="136" height="18" rx="8" transform="rotate(-14 240 227)" fill="#A47148" stroke="#2D241E" stroke-width="2.5" />
+            <!-- 跳躍火焰 -->
+            <path d="M240 96 C276 140, 290 185, 240 218 C190 185, 204 140, 240 96 Z" fill="#FF6B6B" />
+            <path d="M240 124 C264 154, 272 186, 240 214 C208 186, 216 154, 240 124 Z" fill="#FF9F1C" />
+            <path d="M240 152 C252 170, 256 192, 240 210 C224 192, 228 170, 240 152 Z" fill="#FFE66D" />
+            <!-- 飛舞火星 -->
+            <circle cx="206" cy="94" r="3.5" fill="#FFD166" />
+            <circle cx="272" cy="84" r="3" fill="#FF8C42" />
+            <circle cx="244" cy="64" r="4" fill="#FFE66D" />
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            🔥 圍著劈啪作響的營火，把平常不敢說的心事都聊開了
+          </figcaption>
+        </figure>
+
+        <!-- SVG 2：流星、彎月、露營帳篷與螢火蟲 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="滿天星斗、劃過夜空的流星、露營帳篷與螢火蟲插畫">
+            <rect width="480" height="300" fill="#141636" />
+            <!-- 彎月與星星 -->
+            <path d="M88 46 A26 26 0 1 0 116 78 A20 20 0 1 1 88 46 Z" fill="#FFE66D" />
+            <circle cx="185" cy="42" r="2.5" fill="#FFFFFF" />
+            <circle cx="245" cy="70" r="2" fill="#FFFFFF" />
+            <circle cx="412" cy="48" r="3" fill="#FFE66D" />
+            <!-- 劃過天際的流星 -->
+            <line x1="365" y1="38" x2="268" y2="96" stroke="#FFE66D" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="268" cy="96" r="4.5" fill="#FFFFFF" />
+            <line x1="428" y1="86" x2="352" y2="128" stroke="#90E0EF" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="352" cy="128" r="3.5" fill="#FFFFFF" />
+            <!-- 草地山坡 -->
+            <path d="M0 230 Q240 190 480 230 V300 H0 Z" fill="#1B4332" />
+            <!-- 發光露營帳篷 -->
+            <g transform="translate(155, 136)">
+              <polygon points="85,0 0,104 170,104" fill="#FF9F1C" stroke="#2D241E" stroke-width="3" />
+              <polygon points="85,0 52,104 118,104" fill="#FFE66D" />
+            </g>
+            <!-- 螢火蟲微光 -->
+            <circle cx="95" cy="215" r="4" fill="#D9ED92" />
+            <circle cx="118" cy="196" r="3" fill="#B5E48C" />
+            <circle cx="378" cy="204" r="4.5" fill="#D9ED92" />
+            <circle cx="404" cy="222" r="3" fill="#B5E48C" />
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            🌠 流星劃過天際的那一秒，大家同時閉上眼睛許願
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="space-y-4 text-base sm:text-lg text-[#3D312A] leading-relaxed">
+        <p>
+          遠離城市光害的營地夜晚，抬頭就能看見一條清晰的銀河橫跨天際。我們圍坐在劈啪作響的營火旁，烤著外酥內軟的棉花糖，聊著新學期的目標、小時候的糗事，還有對未來的奇思妙想。
+        </p>
+        <p>
+          就在大家安靜下來仰望星空時，一道明亮的流星突然劃破夜空！所有人同時驚呼並雙手合十許願，草叢邊還有幾隻螢火蟲提著小燈籠飛過，那一刻浪漫得就像童話故事裡的插畫。
+        </p>
+      </div>
+
+      <div class="mt-6 rounded-2xl bg-[#EEF0FF] border-l-4 border-[#5E60CE] p-4 sm:p-5 text-sm sm:text-base font-bold text-[#3A0CA3]">
+        🌠 夏日小語：「原來最亮的星星不在天上，而在我們彼此分享心事時發亮的眼睛裡。」
+      </div>
+    </section>
+
+    <!-- ==========================================
+         Chapter 06：爆笑 NG 瞬間
+         ========================================== -->
+    <section id="ch6" class="story-card reveal-section p-6 sm:p-10 scroll-mt-24">
+      <div class="flex items-start sm:items-center gap-4 mb-7">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#FF9F1C] to-[#FF6B6B] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shrink-0 shadow-md">
+          06
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-black tracking-wider text-[#FF8C42] uppercase">
+            醜照才是真愛
+          </p>
+          <h2 class="text-xl sm:text-3xl font-black text-[#2D241E] mt-1 leading-snug">
+            爆笑 NG 瞬間——那些拍歪卻最珍貴的照片
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-7">
+        <!-- SVG 1：海風吹亂頭髮的爆笑拍立得 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="傾斜的拍立得相框裡呈現被海風吹亂頭髮的爆笑表情插畫">
+            <rect width="480" height="300" fill="#FFE8D6" />
+            <!-- 傾斜拍立得相框 -->
+            <g transform="translate(135, 22) rotate(4)">
+              <rect x="0" y="0" width="205" height="248" rx="14" fill="#FFFFFF" stroke="#E5C5A1" stroke-width="2.5" />
+              <rect x="16" y="16" width="173" height="175" rx="8" fill="#A8DADC" />
+              <!-- 狂風線條 -->
+              <path d="M24 46 Q64 38 92 48 M120 34 Q155 28 180 38" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" />
+              <!-- 被吹亂髮型的搞笑人物 -->
+              <circle cx="102" cy="116" r="42" fill="#FFD6A5" stroke="#2D241E" stroke-width="2.5" />
+              <!-- 爆炸亂髮 -->
+              <path d="M60 105 C42 78, 74 52, 92 72 C104 44, 138 52, 134 78 C158 72, 162 104, 142 112" fill="#2D241E" />
+              <!-- 半閉瞇瞇眼與驚訝O型嘴 -->
+              <path d="M80 112 L94 116 M110 116 L124 112" stroke="#2D241E" stroke-width="3.5" stroke-linecap="round" />
+              <ellipse cx="102" cy="134" rx="9" ry="12" fill="#FF6B6B" stroke="#2D241E" stroke-width="2.5" />
+              <text x="48" y="224" font-size="15" font-weight="900" fill="#6E5A4F">NG #01 狂風突襲！</text>
+            </g>
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            📸 海風吹亂髮型的瞬間按下的快門，成為全場笑點冠軍
+          </figcaption>
+        </figure>
+
+        <!-- SVG 2：融化大暴走的雙球冰淇淋 -->
+        <figure class="figure-card">
+          <svg viewBox="0 0 480 300" class="w-full h-auto block" role="img" aria-label="在夏日大太陽下快速融化滴落的雙球甜筒冰淇淋插畫">
+            <rect width="480" height="300" fill="#FFF3D1" />
+            <!-- 得意大太陽 -->
+            <circle cx="385" cy="68" r="32" fill="#FFB703" />
+            <path d="M375 66 Q380 60 385 66 M390 66 Q395 60 400 66" stroke="#2D241E" stroke-width="2.5" fill="none" />
+            <path d="M378 76 Q387 84 396 76" stroke="#2D241E" stroke-width="2.5" fill="none" />
+            <!-- 融化中的冰淇淋甜筒 -->
+            <g transform="translate(175, 58)">
+              <!-- 甜筒餅乾 -->
+              <polygon points="24,116 106,116 65,222" fill="#E09F3E" stroke="#2D241E" stroke-width="3" />
+              <line x1="42" y1="138" x2="84" y2="165" stroke="#B8741E" stroke-width="2.5" />
+              <line x1="88" y1="138" x2="46" y2="165" stroke="#B8741E" stroke-width="2.5" />
+              <!-- 下層薄荷冰淇淋與滴落 -->
+              <path d="M18 116 A47 42 0 0 1 112 116 Q114 142 104 142 Q96 142 96 122 Q86 154 78 154 Q70 154 70 122 Q54 136 42 122 Q32 146 24 146 Q16 146 18 116 Z" fill="#80ED99" stroke="#2D241E" stroke-width="2.8" />
+              <!-- 上層草莓冰淇淋與滴落 -->
+              <path d="M26 78 A39 36 0 0 1 104 78 Q106 98 98 98 Q90 98 90 84 Q74 108 66 108 Q58 108 58 84 Q42 94 26 78 Z" fill="#FF8FA3" stroke="#2D241E" stroke-width="2.8" />
+              <!-- 滴落水滴 -->
+              <circle cx="102" cy="162" r="5" fill="#80ED99" />
+              <circle cx="78" cy="176" r="5.5" fill="#80ED99" />
+            </g>
+          </svg>
+          <figcaption class="px-4 py-3 text-xs sm:text-sm font-bold text-[#5A473C] bg-[#FFF8EB] border-t border-[#FFE8B6]">
+            🍦 還沒來得及拍完照，冰淇淋就先在陽光下融化大暴走！
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="space-y-4 text-base sm:text-lg text-[#3D312A] leading-relaxed">
+        <p>
+          翻開手機相簿，真正讓我們反覆回看、笑到肚子痛的，往往不是擺好完美姿勢的風景照，而是那些「完全沒準備好」的爆笑 NG 瞬間！
+        </p>
+        <p>
+          有人在倒數三秒時剛好打噴嚏、有人被海風吹出「超級賽亞人」髮型，還有買了雙球冰淇淋想跟藍天合照，結果快門還沒按下，冰淇淋就已經順著手指融化流成小河，大家手忙腳亂搶救的模樣全被鏡頭忠實記錄下來。
+        </p>
+      </div>
+
+      <div class="mt-6 rounded-2xl bg-[#FFF6E5] border-l-4 border-[#FF8C42] p-4 sm:p-5 text-sm sm:text-base font-bold text-[#7C431D]">
+        📸 夏日小語：「拍歪了沒關係，因為每一次放聲大笑的表情，都是最真實的無修圖青春。」
+      </div>
+    </section>
+
+    <!-- ==========================================
+         Chapter 07：永恆珍藏 + 互動拍立得紀念卡
+         ========================================== -->
+    <section id="ch7" class="story-card reveal-section p-6 sm:p-10 scroll-mt-24">
+      <div class="flex items-start sm:items-center gap-4 mb-7">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#FF6B6B] via-[#FF8C42] to-[#FFD166] text-white font-black text-2xl sm:text-3xl flex items-center justify-center shrink-0 shadow-md">
+          07
+        </div>
+        <div>
+          <p class="text-xs sm:text-sm font-black tracking-wider text-[#FF6B6B] uppercase">
+            把夏天裝進口袋
+          </p>
+          <h2 class="text-xl sm:text-3xl font-black text-[#2D241E] mt-1 leading-snug">
+            永恆珍藏——屬於我們的夏日幸福紀念
+          </h2>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-base sm:text-lg text-[#3D312A] leading-relaxed mb-8">
+        <p>
+          快樂的時光總是過得特別快，轉眼間暑假來到了尾聲。我們把貝殼、車票根和洗出來的照片放進鐵盒裡，雖然即將回到各自的日常軌道，但只要想起這個夏天的陽光與笑聲，心裡就會湧上一股暖暖的力量。
+        </p>
+        <p>
+          現在，換你把這個暑假最難忘的片段寫進專屬的<strong>「夏日拍立得紀念卡」</strong>裡，蓋上回憶印章，將這份幸福永久收藏吧！
+        </p>
+      </div>
+
+      <!-- 互動式拍立得紀念卡工作室 -->
+      <div class="rounded-3xl bg-gradient-to-br from-[#FFF5DF] via-[#FFECD1] to-[#FFE1BA] border-2 border-[#FFD194] p-5 sm:p-8 shadow-inner">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <!-- 左側：互動設定表單 (7欄) -->
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-[#FF8C42]/15 text-[#B8541A] text-xs font-black tracking-wide mb-2">
+                INTERACTIVE MEMORY KEEPSAKE
+              </span>
+              <h3 class="text-lg sm:text-2xl font-black text-[#2D241E]">
+                製作你的專屬夏日紀念卡
+              </h3>
+            </div>
+
+            <!-- 1. 選擇最難忘的夏日回憶標籤 -->
+            <div>
+              <label class="block text-xs sm:text-sm font-bold text-[#5A473C] mb-2">
+                1. 點選最讓你心動的夏日印章：
+              </label>
+              <div id="memoryTagGroup" class="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  data-tag="🌊 踩浪花"
+                  data-icon="🌊"
+                  data-bg="#CBF3F0"
+                  data-accent="#2EC4B6"
+                  class="memory-tag-btn px-3.5 py-2 rounded-full bg-[#2EC4B6] text-white text-xs sm:text-sm font-black shadow-sm transition"
+                >
+                  🌊 踩浪花
+                </button>
+                <button
+                  type="button"
+                  data-tag="🍧 芒果冰"
+                  data-icon="🍧"
+                  data-bg="#FFE8B6"
+                  data-accent="#FF8C42"
+                  class="memory-tag-btn px-3.5 py-2 rounded-full bg-white/90 text-[#5A473C] hover:bg-[#FFE8B6] text-xs sm:text-sm font-bold border border-[#FFD194] transition"
+                >
+                  🍧 芒果冰
+                </button>
+                <button
+                  type="button"
+                  data-tag="🌠 看流星"
+                  data-icon="🌠"
+                  data-bg="#E0E7FF"
+                  data-accent="#5E60CE"
+                  class="memory-tag-btn px-3.5 py-2 rounded-full bg-white/90 text-[#5A473C] hover:bg-[#FFE8B6] text-xs sm:text-sm font-bold border border-[#FFD194] transition"
+                >
+                  🌠 看流星
+                </button>
+                <button
+                  type="button"
+                  data-tag="📸 拍醜照"
+                  data-icon="📸"
+                  data-bg="#FFE0E6"
+                  data-accent="#FF6B6B"
+                  class="memory-tag-btn px-3.5 py-2 rounded-full bg-white/90 text-[#5A473C] hover:bg-[#FFE8B6] text-xs sm:text-sm font-bold border border-[#FFD194] transition"
+                >
+                  📸 拍醜照
+                </button>
+                <button
+                  type="button"
+                  data-tag="🌿 泡溪水"
+                  data-icon="🌿"
+                  data-bg="#D8F3DC"
+                  data-accent="#40916C"
+                  class="memory-tag-btn px-3.5 py-2 rounded-full bg-white/90 text-[#5A473C] hover:bg-[#FFE8B6] text-xs sm:text-sm font-bold border border-[#FFD194] transition"
+                >
+                  🌿 泡溪水
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. 輸入旅伴名字 -->
+            <div>
+              <label for="keeperNameInput" class="block text-xs sm:text-sm font-bold text-[#5A473C] mb-1.5">
+                2. 留下你的名字或旅伴暱稱：
+              </label>
+              <input
+                id="keeperNameInput"
+                type="text"
+                maxlength="18"
+                placeholder="例如：小太陽一家人 / 冒險小隊"
+                class="w-full px-4 py-3 rounded-2xl bg-white/95 border border-[#FFD194] text-[#2D241E] placeholder-[#A89284] focus:outline-none focus:border-[#FF8C42] focus:ring-2 focus:ring-[#FF8C42]/25 text-sm sm:text-base font-medium"
+              />
+            </div>
+
+            <!-- 3. 輸入最難忘的一句話 -->
+            <div>
+              <label for="keeperNoteInput" class="block text-xs sm:text-sm font-bold text-[#5A473C] mb-1.5">
+                3. 寫下一句最想珍藏的夏日回憶：
+              </label>
+              <input
+                id="keeperNoteInput"
+                type="text"
+                maxlength="38"
+                placeholder="例如：海浪聲與大家的笑聲，是最棒的夏日禮物！"
+                class="w-full px-4 py-3 rounded-2xl bg-white/95 border border-[#FFD194] text-[#2D241E] placeholder-[#A89284] focus:outline-none focus:border-[#FF8C42] focus:ring-2 focus:ring-[#FF8C42]/25 text-sm sm:text-base font-medium"
+              />
+            </div>
+
+            <!-- 收藏按鈕與回饋訊息 -->
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                id="collectMemoryBtn"
+                type="button"
+                class="px-7 py-3.5 rounded-full bg-gradient-to-r from-[#FF8C42] to-[#FF6B6B] text-white font-black text-sm sm:text-base shadow-lg shadow-[#FF8C42]/30 hover:scale-105 active:scale-95 transition"
+              >
+                收藏這份回憶 ✨
+              </button>
+              <span id="collectFeedbackMsg" class="text-xs sm:text-sm font-bold text-[#2EC4B6] opacity-0 transition-opacity duration-300">
+                🎉 已蓋上夏日紀念印章，回憶永久珍藏！
+              </span>
+            </div>
+          </div>
+
+          <!-- 右側：即時預覽拍立得紀念卡 (5欄) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div id="polaroidCard" class="polaroid-frame w-full max-w-[310px] relative select-none">
+              <!-- 拍立得插畫相片區 -->
+              <div id="polaroidPhotoBg" class="rounded-2xl overflow-hidden transition-colors duration-300" style="background-color: #CBF3F0;">
+                <svg viewBox="0 0 320 220" class="w-full h-auto block" role="img" aria-label="夏日回憶拍立得插畫">
+                  <!-- 陽光與海風背景 -->
+                  <circle cx="258" cy="48" r="24" fill="#FFD166" />
+                  <circle cx="258" cy="48" r="34" fill="#FFD166" opacity="0.3" />
+                  <path d="M0 155 Q80 135 160 155 T320 155 V220 H0 Z" fill="#FFE4A3" />
+                  <path d="M0 130 Q80 116 160 132 T320 128 V160 Q240 144 160 158 T0 156 Z" fill="#2EC4B6" opacity="0.85" />
+                  <!-- 中央主角圖示徽章 -->
+                  <circle cx="160" cy="105" r="46" fill="#FFFFFF" opacity="0.92" />
+                  <text id="polaroidCenterEmoji" x="160" y="122" text-anchor="middle" font-size="48">🌊</text>
+                </svg>
+              </div>
+
+              <!-- 拍立得底部手寫文字區 -->
+              <div class="pt-4 px-1 text-left">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="polaroidTagPill" class="inline-block px-2.5 py-0.5 rounded-full bg-[#2EC4B6]/15 text-[#1B6B63] text-xs font-black">
+                    🌊 踩浪花
+                  </span>
+                  <span class="text-[11px] font-bold text-[#A89284]">2026 SUMMER</span>
+                </div>
+
+                <p id="polaroidNoteText" class="mt-2.5 text-sm sm:text-base font-black text-[#2D241E] leading-snug break-words">
+                  海浪聲與大家的笑聲，是最棒的夏日禮物！
+                </p>
+
+                <p id="polaroidAuthorText" class="mt-2 text-xs font-bold text-[#8A6D5B] text-right">
+                  —— 冒險小隊 留
+                </p>
+              </div>
+
+              <!-- 蓋章印記（點擊收藏按鈕後出現） -->
+              <div
+                id="polaroidSeal"
+                class="hidden absolute top-4 right-4 px-3 py-1.5 rounded-xl border-2 border-[#FF6B6B] bg-white/90 text-[#FF6B6B] font-black text-xs tracking-wider shadow-md"
+              >
+                ★ 已珍藏 2026 ★
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       頁尾 Footer
+       ========================================== -->
+  <footer class="border-t border-[#FFD194]/60 bg-[#FFF5E1] py-12 px-4 text-center">
+    <div class="max-w-2xl mx-auto space-y-4">
+      <div class="text-3xl">🌻🌊🍉📷🌠</div>
+      <p class="text-base sm:text-lg font-black text-[#2D241E]">
+        願每一個平凡的日子，都保有暑假裡那份閃閃發光的快樂。
+      </p>
+      <p class="text-xs sm:text-sm text-[#8A6D5B]">
+        SUMMER MEMORY JOURNAL · 2026 暑假最難忘的回憶手札
+      </p>
+      <div class="pt-3">
+        <a
+          href="#top"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-[#FFD194] text-[#2D241E] hover:bg-[#FF8C42] hover:text-white hover:border-[#FF8C42] font-bold text-sm shadow-sm transition"
+        >
+          <span>回到故事開頭</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * ==========================================
+     * 暑假最難忘的回憶 - 互動與動畫腳本
+     * ==========================================
+     */
+    (function () {
+      'use strict';
+
+      // 1. 閱讀進度條與導覽列目前章節高亮
+      const progressBar = document.getElementById('readingProgressBar');
+      const sections = document.querySelectorAll('main section[id]');
+      const navLinks = document.querySelectorAll('#chapterNavLinks .nav-link');
+
+      function updateScrollProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) {
+          progressBar.style.width = progress + '%';
+        }
+
+        // 判斷目前視窗所在的章節並高亮對應按鈕
+        let currentId = '';
+        const triggerOffset = window.innerHeight * 0.35;
+
+        sections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= triggerOffset && rect.bottom >= 120) {
+            currentId = sec.id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const target = link.getAttribute('data-target');
+          if (target === currentId) {
+            link.classList.add('active');
+            // 在手機橫向導覽列中自動捲動到可視範圍
+            link.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // 2. IntersectionObserver 捲動淡入進場動畫
+      const revealTargets = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        revealTargets.forEach((el) => observer.observe(el));
+      } else {
+        revealTargets.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // 3. 第七章：互動式夏日拍立得紀念卡
+      const tagButtons = document.querySelectorAll('.memory-tag-btn');
+      const nameInput = document.getElementById('keeperNameInput');
+      const noteInput = document.getElementById('keeperNoteInput');
+      const collectBtn = document.getElementById('collectMemoryBtn');
+      const feedbackMsg = document.getElementById('collectFeedbackMsg');
+
+      const polaroidPhotoBg = document.getElementById('polaroidPhotoBg');
+      const polaroidCenterEmoji = document.getElementById('polaroidCenterEmoji');
+      const polaroidTagPill = document.getElementById('polaroidTagPill');
+      const polaroidNoteText = document.getElementById('polaroidNoteText');
+      const polaroidAuthorText = document.getElementById('polaroidAuthorText');
+      const polaroidSeal = document.getElementById('polaroidSeal');
+
+      // 標籤切換邏輯
+      tagButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          // 重置所有標籤樣式
+          tagButtons.forEach((b) => {
+            b.className =
+              'memory-tag-btn px-3.5 py-2 rounded-full bg-white/90 text-[#5A473C] hover:bg-[#FFE8B6] text-xs sm:text-sm font-bold border border-[#FFD194] transition';
+          });
+
+          // 套用選中標籤樣式
+          const accent = btn.getAttribute('data-accent') || '#FF8C42';
+          const bg = btn.getAttribute('data-bg') || '#FFE8B6';
+          const tagLabel = btn.getAttribute('data-tag') || '🌊 踩浪花';
+          const icon = btn.getAttribute('data-icon') || '🌊';
+
+          btn.className =
+            'memory-tag-btn px-3.5 py-2 rounded-full text-white text-xs sm:text-sm font-black shadow-sm transition';
+          btn.style.backgroundColor = accent;
+
+          // 更新拍立得畫面
+          polaroidPhotoBg.style.backgroundColor = bg;
+          polaroidCenterEmoji.textContent = icon;
+          polaroidTagPill.textContent = tagLabel;
+          polaroidTagPill.style.backgroundColor = bg;
+          polaroidTagPill.style.color = '#2D241E';
+        });
+      });
+
+      // 即時文字輸入同步
+      if (nameInput) {
+        nameInput.addEventListener('input', () => {
+          const val = nameInput.value.trim();
+          polaroidAuthorText.textContent = val ? `—— ${val} 留` : '—— 冒險小隊 留';
+        });
+      }
+
+      if (noteInput) {
+        noteInput.addEventListener('input', () => {
+          const val = noteInput.value.trim();
+          polaroidNoteText.textContent = val || '海浪聲與大家的笑聲，是最棒的夏日禮物！';
+        });
+      }
+
+      // 慶祝紙花粒子爆發效果
+      function launchSummerConfetti(originElement) {
+        const rect = originElement.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const emojis = ['🌻', '✨', '🌊', '🍉', '⭐', '🎉', '☀️'];
+
+        for (let i = 0; i < 24; i++) {
+          const piece = document.createElement('span');
+          piece.className = 'confetti-piece text-lg sm:text-2xl select-none';
+          piece.textContent = emojis[i % emojis.length];
+
+          const offsetX = (Math.random() - 0.5) * 260;
+          const offsetY = (Math.random() - 0.8) * 140;
+          piece.style.left = `${centerX + offsetX}px`;
+          piece.style.top = `${centerY + offsetY}px`;
+          piece.style.animationDuration = `${1.1 + Math.random() * 0.8}s`;
+
+          document.body.appendChild(piece);
+          setTimeout(() => {
+            piece.remove();
+          }, 2000);
+        }
+      }
+
+      // 點擊「收藏這份回憶 ✨」按鈕
+      if (collectBtn) {
+        collectBtn.addEventListener('click', () => {
+          // 蓋上印章動畫
+          polaroidSeal.classList.remove('hidden', 'stamp-verified');
+          void polaroidSeal.offsetWidth;
+          polaroidSeal.classList.add('stamp-verified');
+
+          // 顯示提示文字
+          feedbackMsg.classList.remove('opacity-0');
+          feedbackMsg.classList.add('opacity-100');
+
+          // 施放夏日慶祝紙花
+          launchSummerConfetti(collectBtn);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
